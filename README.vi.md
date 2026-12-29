@@ -179,6 +179,8 @@ git clone https://github.com/sarpstar/cinecode.git ~/.claude/skills/cinecode
 
 Skill khởi động trên các cụm từ phim, hoạt hình và quảng cáo hằng ngày ("kısa film", "animasyon", "reklam filmi", "ürün videosu", "tanıtım videosu", "make a short film", "product video", "ad").
 
+Nếu bạn dùng bộ công cụ mà không cài nó như một skill — ví dụ clone nó về và cho agent đọc thẳng `SKILL.md` — cơ chế bảo vệ vẫn tắt: phần thiết lập của bộ phim sẽ nói GUARD OFF. Các công cụ và kiểm tra (`make.py`, `qc.py`) chạy như cũ; chỉ thiếu các hook bảo vệ chặn vài lỗi ngay khi chúng xảy ra.
+
 ### 1. Ứng dụng Claude trên máy tính (Code)
 
 Mở ứng dụng Claude trên máy tính, chuyển sang **Code**, chọn một thư mục trống cho bộ phim của bạn, và gõ **"I want to make a short film"** (tiếng Thổ Nhĩ Kỳ: **"Kısa film yapmak istiyorum"**).
@@ -285,7 +287,7 @@ cinecode/
 │   ├── qc.py             quality checks; with scene_check.py, words_check.py
 │   └── guard.py          the guard: enforces the rules on the spot (with hook.cjs, Claude Code)
 ├── templates/            a new film's files and the Quick mode starter page
-├── starter/              the three.js scene: eight looks, named camera moves, a type layer
+├── starter/              the three.js scene: eight looks, named camera moves, a type layer; timing.js is the music-video cue clock (section + beat)
 ├── styles/               58 style recipes (51 from lemo-opuscar, MIT; 7 the kit's own)
 ├── docs/                 README images and the font library
 └── tests/                the test suite, run on Windows and Linux on every push
